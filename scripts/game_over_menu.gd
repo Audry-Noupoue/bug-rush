@@ -32,13 +32,13 @@ func _ready() -> void:
 	style.set_corner_radius_all(18)
 	style.content_margin_left = 24
 	style.content_margin_right = 24
-	style.content_margin_top = 18
-	style.content_margin_bottom = 18
+	style.content_margin_top = 12
+	style.content_margin_bottom = 12
 
 	panneau.add_theme_stylebox_override("panel", style)
 
 	var colonne = message.get_parent()
-	colonne.add_theme_constant_override("separation", 8)
+	colonne.add_theme_constant_override("separation", 5)
 
 	quitter_button.show()
 	quitter_button.text = "QUITTER"
@@ -70,26 +70,29 @@ func _ready() -> void:
 		var note = Label.new()
 		note.text = "★".repeat(etoiles) + "☆".repeat(3 - etoiles)
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		note.add_theme_font_size_override("font_size", 40)
+		note.add_theme_font_size_override("font_size", 34)
 		note.add_theme_color_override("font_color", Color.GOLD)
 
 		colonne.add_child(note)
 		colonne.move_child(note, 1)
 
-		# Accès au niveau 2
-		if niveau == 1:
-			var suivant = Button.new()
-			suivant.text = "ACCÉDER AU NIVEAU 2"
-			suivant.custom_minimum_size.y = 40
-			suivant.pressed.connect(Progression.jouer.bind(2))
+	# Affichage des meilleurs scores
+	afficher_meilleurs_scores(niveau)
 
-			colonne.add_child(suivant)
-			colonne.move_child(suivant, rejouer_button.get_index())
+	# Accès au niveau 2
+	if victoire and niveau == 1 and Progression.accessible(2):
+		var suivant = Button.new()
+		suivant.text = "ACCÉDER AU NIVEAU 2"
+		suivant.custom_minimum_size.y = 36
+		suivant.pressed.connect(Progression.jouer.bind(2))
+
+		colonne.add_child(suivant)
+		colonne.move_child(suivant, rejouer_button.get_index())
 
 	# Bouton de sélection des niveaux
 	var selection = Button.new()
 	selection.text = "SÉLECTION DES NIVEAUX"
-	selection.custom_minimum_size.y = 40
+	selection.custom_minimum_size.y = 36
 	selection.pressed.connect(_on_selection_pressed)
 
 	colonne.add_child(selection)
@@ -101,6 +104,56 @@ func _ready() -> void:
 	quitter_button.pressed.connect(_on_quitter_pressed)
 
 	rejouer_button.grab_focus()
+
+
+func afficher_meilleurs_scores(niveau: int) -> void:
+	var scores = Progression.meilleurs_scores(niveau)
+	var colonne = message.get_parent()
+
+	var bloc = PanelContainer.new()
+
+	var style = StyleBoxFlat.new()
+	style.bg_color = Color("152b24")
+	style.set_corner_radius_all(10)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 6
+	style.content_margin_bottom = 6
+
+	bloc.add_theme_stylebox_override("panel", style)
+
+	var contenu = VBoxContainer.new()
+	contenu.add_theme_constant_override("separation", 2)
+
+	bloc.add_child(contenu)
+
+	var titre_scores = Label.new()
+	titre_scores.text = "MEILLEURS SCORES — NIVEAU %d" % niveau
+	titre_scores.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titre_scores.add_theme_font_size_override("font_size", 16)
+	titre_scores.add_theme_color_override("font_color", Color.GOLD)
+
+	contenu.add_child(titre_scores)
+
+	var couleurs = [
+		Color.GOLD,
+		Color.SILVER,
+		Color("cd7f32")
+	]
+
+	for i in range(3):
+		var ligne = Label.new()
+		var valeur = "%d pts" % int(scores[i]) if i < scores.size() else "---"
+
+		ligne.text = "%d.    %s" % [i + 1, valeur]
+		ligne.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ligne.add_theme_font_size_override("font_size", 15)
+		ligne.add_theme_color_override("font_color", couleurs[i])
+
+		contenu.add_child(ligne)
+
+	colonne.add_child(bloc)
+	colonne.move_child(bloc, message.get_index() + 1)
 
 
 func _on_rejouer_pressed() -> void:

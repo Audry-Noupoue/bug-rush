@@ -136,20 +136,27 @@ func scene_est_niveau_2() -> bool:
 func terminer_partie(victoire: bool) -> void:
 	if partie_terminee:
 		return
+
 	partie_terminee = true
 	criquet.modulate.a = 1.0
-	if victoire:
-		if score > meilleur_score:
-			meilleur_score = score
+
 	var niveau = 2 if scene_est_niveau_2() else 1
 	var etoiles = 0
+
 	if victoire:
 		etoiles = 1
+
 		if generateur.total_medailles > 0 and float(medailles_ramassees) / generateur.total_medailles >= 0.7:
 			etoiles += 1
+
 		if temps <= (120.0 if niveau == 1 else 180.0):
 			etoiles += 1
-		Progression.enregistrer(niveau, etoiles, temps, score)
+
+	# Sauvegarde du score, victoire ou défaite
+	Progression.enregistrer(niveau, etoiles, temps, score)
+
+	meilleur_score = maxi(meilleur_score, score)
+
 	SceneFin.resultat = {
 		"niveau": niveau,
 		"etoiles": etoiles,
@@ -160,9 +167,10 @@ func terminer_partie(victoire: bool) -> void:
 		"score": score,
 		"temps": temps,
 		"meilleur_score": meilleur_score
-		
 	}
+
 	get_tree().set_meta("victoire", victoire)
+
 	get_tree().change_scene_to_file.call_deferred(
 		"res://scenes/game_over_menu.tscn"
 	)
