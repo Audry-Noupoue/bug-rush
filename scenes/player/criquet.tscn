@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dpp173vbu2f5i"]
 
 [ext_resource type="Script" uid="uid://yn1dbq1x5lvt" path="res://scripts/criquet.gd" id="1_o318n"]
-[ext_resource type="Texture2D" uid="uid://bvcg2xi1g7dob" path="res://assets/sprites/criquet_animations.png" id="2_o318n"]
+[ext_resource type="Texture2D" uid="uid://ddeh4yiybujvh" path="res://assets/sprites/criquet_animations.png" id="2_o318n"]
 [ext_resource type="Script" uid="uid://dulclb2a8nnty" path="res://scripts/state_machine.gd" id="3_77fqt"]
 [ext_resource type="Script" uid="uid://bp5j1sexx3pw8" path="res://scripts/states/criquet_idle.gd" id="4_p1kbr"]
 [ext_resource type="Script" uid="uid://ccv4nc5k0f1ya" path="res://scripts/states/criquet_run.gd" id="5_s8et4"]
 [ext_resource type="Script" uid="uid://cyfd44gso1v4d" path="res://scripts/states/criquet_jump.gd" id="6_0ibf7"]
 [ext_resource type="Script" uid="uid://b8nu60qepl03y" path="res://scripts/states/criquet_dash.gd" id="7_1scr2"]
-[ext_resource type="AudioStream" uid="uid://cjvrkf2bmyhr4" path="res://assets/audio/jump.wav" id="8_p1kbr"]
+[ext_resource type="AudioStream" uid="uid://cql75ohfejau3" path="res://assets/audio/jump.wav" id="8_p1kbr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yeiuy"]
 size = Vector2(35, 35)

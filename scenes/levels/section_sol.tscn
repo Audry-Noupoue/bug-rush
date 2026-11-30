@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://wf8wu1pamhd7"]
 
 [ext_resource type="Script" uid="uid://cjnhl1hj4xyx5" path="res://scripts/section_sol.gd" id="1_ikob6"]
-[ext_resource type="Texture2D" uid="uid://2oa5pij1kka6" path="res://assets/sprites/bug_rush_tileset_64.png" id="2_gr0f4"]
+[ext_resource type="Texture2D" uid="uid://ctraj047wmgio" path="res://assets/sprites/bug_rush_tileset_64.png" id="2_gr0f4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3i8up"]
 size = Vector2(475, 65)

@@ -206,6 +206,5 @@ process_mode = 0
 stream = ExtResource("mort_2")
 volume_db = 10.0
 
-[connection signal="champignon_touche" from="GenerateurTerrain" to="." method="_on_generateur_terrain_champignon_touche"]
 [connection signal="medaille_ramassee" from="GenerateurTerrain" to="." method="_on_generateur_terrain_medaille_ramassee"]
 [connection signal="body_entered" from="ZoneChute" to="." method="_on_zone_chute_body_entered"]

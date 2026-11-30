@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://kywep8nrsk1h"]
 
-[ext_resource type="Texture2D" uid="uid://bybwih27oc8xm" path="res://assets/sprites/Pont.png" id="1_bs3mv"]
+[ext_resource type="Texture2D" uid="uid://bvgvcjymo8k3x" path="res://assets/sprites/Pont.png" id="1_bs3mv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3i8up"]
 size = Vector2(120, 14.5)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtmn2g07brgu6"]
 
 [ext_resource type="Script" uid="uid://bfps8jcqv8s8f" path="res://scripts/medaille.gd" id="1_e16v5"]
-[ext_resource type="Texture2D" uid="uid://cubjfk4bcsfpo" path="res://assets/sprites/medaille.png" id="2_4qd1o"]
+[ext_resource type="Texture2D" uid="uid://d4lc1ixl4ktan" path="res://assets/sprites/medaille.png" id="2_4qd1o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3i8up"]
 radius = 15.0

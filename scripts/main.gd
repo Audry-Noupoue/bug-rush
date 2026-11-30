@@ -41,7 +41,8 @@ func _ready() -> void:
 		seconde.position = Vector2(zone["x"] + zone["largeur"] / 2.0, zone["y"] - 30.0)
 	add_child(seconde)
 	seconde.attaque_criquet.connect(_on_araignee_attaque)
-	generateur.obstacle_touche.connect(perdre_vie)
+	if generateur.has_signal("obstacle_touche"):
+		generateur.obstacle_touche.connect(perdre_vie)
 	dernier_checkpoint = criquet.global_position
 
 	for checkpoint in get_tree().get_nodes_in_group("checkpoints"):

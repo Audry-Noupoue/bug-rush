@@ -1,7 +1,7 @@
-
 class_name BaseState
 extends Node
 
+@warning_ignore("unused_signal")
 signal Transitioned(state, new_state_name)
 
 func enter() -> void:

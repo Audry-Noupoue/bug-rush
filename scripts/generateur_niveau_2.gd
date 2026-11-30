@@ -1,7 +1,8 @@
 extends Node2D
 
 signal medaille_ramassee
-signal champignon_touche
+
+@warning_ignore("unused_signal")
 signal obstacle_touche
 var zones_plateformes: Array[Dictionary] = []
 var objets_quete: Array[Area2D] = []

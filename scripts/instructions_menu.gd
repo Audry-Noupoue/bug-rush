@@ -1,4 +1,3 @@
-class_name InstructionsMenu
 extends Control
 
 signal closed

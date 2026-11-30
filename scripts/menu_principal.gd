@@ -1,13 +1,11 @@
-
-class_name MainMenu
 extends Control
 
 @onready var jouer_button: Button = %ButtonJouer
 @onready var parametres_button: Button = %ButtonParametres
 @onready var instructions_button: Button = %ButtonInstructions
 @onready var quitter_button: Button = %ButtonQuitter
-@onready var options_menu: OptionsMenu = $OptionsMenu
-@onready var instructions_menu: InstructionsMenu = $InstructionsMenu
+@onready var options_menu = $OptionsMenu
+@onready var instructions_menu = $InstructionsMenu
 
 
 func _ready() -> void:

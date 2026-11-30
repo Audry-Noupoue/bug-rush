@@ -1,10 +1,9 @@
-class_name PauseMenu
 extends CanvasLayer
 
 @onready var resume_button: Button = %ResumeButton
 @onready var options_button: Button = %OptionsButton
 @onready var main_menu_button: Button = %MainMenuButton
-@onready var options_menu: OptionsMenu = $OptionsMenu
+@onready var options_menu = $OptionsMenu
 
 
 func _ready() -> void:

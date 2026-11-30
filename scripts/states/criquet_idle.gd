@@ -1,6 +1,6 @@
 
 class_name CriquetIdle
-extends BaseState
+extends "res://scripts/base_state.gd"
 
 @export var criquet: CharacterBody2D
 
