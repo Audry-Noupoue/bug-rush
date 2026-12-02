@@ -28,6 +28,7 @@ func _ready() -> void:
 	meilleur_score = int(Progression.donnees.get("2" if scene_est_niveau_2() else "1", {}).get("score", 0))
 	actualiser_vies()
 	actualiser_score()
+	Audio.jouer_musique_jeu()
 	araignee.attaque_criquet.connect(_on_araignee_attaque)
 	var seconde = preload("res://scenes/ennemis/araignee.tscn").instantiate()
 	seconde.name = "Araignee2"

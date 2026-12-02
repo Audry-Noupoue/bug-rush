@@ -177,8 +177,10 @@ func afficher_resultat(victoire: bool) -> void:
 
 	if victoire:
 		background.texture = image_victoire
+		Audio.jouer_musique_victoire()
 	else:
 		background.texture = image_defaite
+		Audio.jouer_musique_defaite()
 
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

@@ -1,20 +1,43 @@
 extends AudioStreamPlayer
 
+const MUSIQUE_JEU = preload("res://assets/audio/bug_rush_musique.wav")
+const MUSIQUE_VICTOIRE = preload("res://assets/audio/victoire.wav")
+const MUSIQUE_DEFAITE = preload("res://assets/audio/defaite.wav")
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	print("Audio chargé")
 	bus = "Music"
 	volume_db = 0
-	play()
-	print("Bus utilisé : ", bus)
-	print("Musique en lecture : ", playing)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
+	finished.connect(_on_musique_terminee)
+	jouer_musique_jeu()
 
-# # Called every frame. 'delta' is the elapsed time since the previous frame.
-# func _process(delta: float) -> void:
-# 	pass
+
+func _on_musique_terminee() -> void:
+	play()
+
+
+func jouer_musique_jeu() -> void:
+	changer_musique(MUSIQUE_JEU)
+
+
+func jouer_musique_victoire() -> void:
+	changer_musique(MUSIQUE_VICTOIRE)
+
+
+func jouer_musique_defaite() -> void:
+	changer_musique(MUSIQUE_DEFAITE)
+
+
+func changer_musique(musique: AudioStream) -> void:
+	if stream == musique and playing:
+		return
+
+	stop()
+	stream = musique
+	play()
+
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("mute") and not event.is_echo():
