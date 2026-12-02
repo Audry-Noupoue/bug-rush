@@ -26,7 +26,9 @@ func _ready() -> void:
 
 	_synchroniser_plein_ecran()
 
-	fullscreen_check.toggled.connect(_on_fullscreen_toggled)
+	if not fullscreen_check.toggled.is_connected(_on_fullscreen_toggled):
+		fullscreen_check.toggled.connect(_on_fullscreen_toggled)
+
 	back_button.pressed.connect(_on_back_pressed)
 
 
@@ -117,12 +119,6 @@ func _synchroniser_plein_ecran() -> void:
 		mode == Window.MODE_EXCLUSIVE_FULLSCREEN
 	)
 
-
-func _on_fullscreen_toggled(enabled: bool) -> void:
-	get_window().mode = Window.MODE_FULLSCREEN if enabled else Window.MODE_WINDOWED
-	_synchroniser_plein_ecran.call_deferred()
-
-
 func _on_back_pressed() -> void:
 	hide()
 	closed.emit()
@@ -132,3 +128,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
 		_on_back_pressed()
 		get_viewport().set_input_as_handled()
+
+func _on_fullscreen_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		get_window().mode = Window.MODE_FULLSCREEN
+	else:
+		get_window().mode = Window.MODE_WINDOWED

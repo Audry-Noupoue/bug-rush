@@ -1,6 +1,6 @@
 # Bug Rush
 
-**Audry Noupoue**
+**Créateur : Audry Noupoue**
 
 ## Introduction
 
