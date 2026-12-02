@@ -122,6 +122,9 @@ func _input(event: InputEvent) -> void:
 	if transition_en_cours:
 		return
 
+	if event.is_action_pressed("plein_ecran") and not event.is_echo():
+		basculer_plein_ecran()	
+
 	get_viewport().set_input_as_handled()
 	transition_en_cours = true
 	_fin_test.call_deferred()
@@ -193,3 +196,9 @@ func manage_end_game() -> void:
 
 func _process(_delta: float) -> void:
 	manage_end_game()
+
+func basculer_plein_ecran() -> void:
+	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)	
