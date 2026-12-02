@@ -56,13 +56,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=606627060]
-custom_minimum_size = Vector2(800, 0)
+custom_minimum_size = Vector2(800, 610)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vtti8")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1890290055]
 layout_mode = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 1
 
 [node name="Title" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=82822080]
 layout_mode = 2
@@ -80,253 +80,285 @@ horizontal_alignment = 1
 [node name="HSeparator" type="HSeparator" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1582963293]
 layout_mode = 2
 
-[node name="Commandes" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="Contenu" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Commandes" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 theme_override_colors/font_color = Color(0.96, 0.84, 0.43, 1)
 text = "COMMANDES"
 
-[node name="GridContainer" type="GridContainer" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
 columns = 4
 theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 0
 
-[node name="Commande0_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande0_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.96, 0.84, 0.43, 1)
 text = "Action"
 
-[node name="Commande0_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande0_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.96, 0.84, 0.43, 1)
 text = "Clavier"
 
-[node name="Commande0_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande0_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.96, 0.84, 0.43, 1)
 text = "Xbox / PlayStation"
 
-[node name="Commande0_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande0_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.96, 0.84, 0.43, 1)
 text = "Borne arcade"
 
-[node name="Commande1_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande1_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Déplacement"
 
-[node name="Commande1_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande1_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "A / D ou ← / →"
 
-[node name="Commande1_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande1_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Stick / Croix directionnelle"
 
-[node name="Commande1_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande1_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Joystick"
 
-[node name="Commande2_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande2_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Saut"
 
-[node name="Commande2_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande2_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Espace"
 
-[node name="Commande2_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande2_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "A / Croix"
 
-[node name="Commande2_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande2_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Bouton A"
 
-[node name="Commande3_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande3_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Dash"
 
-[node name="Commande3_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande3_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "J"
 
-[node name="Commande3_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande3_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "X / Carré"
 
-[node name="Commande3_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande3_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Bouton X"
 
-[node name="Commande4_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande4_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Libérer un insecte"
 
-[node name="Commande4_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande4_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "E"
 
-[node name="Commande4_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande4_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "B / Cercle"
 
-[node name="Commande4_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande4_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Bouton B"
 
-[node name="Commande5_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande5_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Pause"
 
-[node name="Commande5_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande5_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "P"
 
-[node name="Commande5_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande5_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Menu / Options"
 
-[node name="Commande5_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande5_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Start"
 
-[node name="Commande6_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande6_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Valider un menu"
 
-[node name="Commande6_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande6_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Entrée"
 
-[node name="Commande6_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande6_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "A / Croix"
 
-[node name="Commande6_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande6_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Bouton A"
 
-[node name="Commande7_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande7_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Retour (options)"
 
-[node name="Commande7_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande7_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Échap"
 
-[node name="Commande7_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande7_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "B / Cercle"
 
-[node name="Commande7_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande7_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Bouton B"
 
-[node name="Commande8_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande8_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Quitter la borne"
 
-[node name="Commande8_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande8_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "—"
 
-[node name="Commande8_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande8_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "—"
 
-[node name="Commande8_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+[node name="Commande8_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Start + Select"
 
-[node name="HSeparator2" type="HSeparator" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Commande9_0" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Couper / rétablir le son"
+
+[node name="Commande9_1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "M"
+
+[node name="Commande9_2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "—"
+
+[node name="Commande9_3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu/GridContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "—"
+
+[node name="HSeparator2" type="HSeparator" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
 
-[node name="Niveau1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Niveau1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 theme_override_colors/font_color = Color(0.96, 0.84, 0.43, 1)
 text = "NIVEAU 1  •  La course du jardin"
 
-[node name="Objectif1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Objectif1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
-text = "Ramasse les médailles, évite les ennemis et atteins la sortie."
+theme_override_font_sizes/font_size = 14
+text = "Ramasse les médailles et atteins la sortie le plus rapidement possible.\nÉvite les araignées, les pics et les rochers. Tu disposes de 3 vies.\nAttention : chaque contact avec un champignon toxique fait perdre 5 points."
 
-[node name="Niveau2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Niveau2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 theme_override_colors/font_color = Color(0.96, 0.84, 0.43, 1)
 text = "NIVEAU 2  •  Le labyrinthe nocturne"
 
-[node name="Objectif2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Objectif2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Récupère 5 lucioles et libère 3 insectes avec E, B ou Cercle.\nLa sortie reste verrouillée tant que la quête est incomplète."
 
-[node name="HSeparator3" type="HSeparator" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="HSeparator3" type="HSeparator" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
 
-[node name="Etoiles" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Etoiles" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 theme_override_colors/font_color = Color(0.96, 0.84, 0.43, 1)
 text = "RÉCOMPENSES"
 
-[node name="Conditions" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Conditions" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "★ Victoire   ★ 70 % des médailles   ★ Temps objectif"
 
-[node name="HSeparator4" type="HSeparator" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="HSeparator4" type="HSeparator" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
 
-[node name="Debug" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Debug" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 theme_override_colors/font_color = Color(0.96, 0.84, 0.43, 1)
 text = "MODE DEBUG"
 
-[node name="DebugCommandes" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="DebugCommandes" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/Contenu"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "K : Fin aléatoire du jeu (victoire ou défaite).\nF12 : Afficher / masquer les statistiques RAM et FPS."
 
 [node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1995520363]
